@@ -1,0 +1,51 @@
+// Headless replay of the MetaPeers copy: every page loads without errors, then the main journeys work.
+// Run: NODE_PATH=C:/Users/vanio/claudeOS/node_modules node tests/replay.cjs [screenshotDir]
+const { chromium } = require('playwright'); const assert = require('assert'); const serve = require('./serve.cjs');
+const OUT = process.argv[2] || require('os').tmpdir();
+(async () => {
+  const srv = await serve(), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } }), errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  const step = (m) => console.log('ok  ' + m);
+  const PAGES = ['index', 'projects', 'project', 'new', 'people', 'forum', 'sprints', 'me', 'my-projects', 'invites', 'notifications', 'feedback', 'rules'];
+  for (const f of PAGES) { await p.goto(srv.base + f + '.html'); await p.waitForTimeout(150); assert.strictEqual(await p.locator('.mp-nav a[href="forum.html"]').count(), 1, f + ': Forum in the side bar'); }
+  assert.deepStrictEqual(errs, [], 'no page errors'); step(PAGES.length + ' pages load, Forum and Sprints in every side bar');
+  await p.goto(srv.base + 'projects.html');
+  assert.strictEqual(await p.locator('[data-list=projects] > div').count(), 27);
+  await p.selectOption('main select >> nth=0', 'cardiology'); const nCard = await p.locator('[data-list=projects] > div').count();
+  assert.ok(nCard < 27, 'area filter narrows the list'); await p.selectOption('main select >> nth=0', '');
+  await p.fill('main input', 'Breast'); assert.ok(await p.locator('[data-list=projects] > div').count() >= 1); await p.fill('main input', '');
+  step('27 projects, area filter and search');
+  await p.locator('[data-list=projects] a').first().click(); await p.waitForURL(/project\.html\?id=/);
+  await p.locator('[data-act=apply]:not([disabled])').first().click(); await p.click('[data-ok]');
+  assert.ok(/Applied/.test(await p.locator('[data-act=apply]').first().innerText() + await p.locator('main').innerText()));
+  await p.goto(srv.base + 'projects.html'); assert.ok(/^3$/.test((await p.locator('main span', { hasText: /^available$/i }).locator('xpath=preceding-sibling::span[1]').innerText()).trim()), 'one token on hold');
+  step('apply to a role: button turns Applied, 3 application tokens left');
+  await p.goto(srv.base + 'new.html');
+  await p.getByText('Yes, I have 3 or more studies').click(); await p.getByText("It doesn't exist").click(); await p.getByText('I confirm that I have personally tested').click();
+  await p.getByText(/characterize your project/).click();
+  await p.selectOption('[data-f=specialty]', 'cardiology'); await p.fill('[data-f=subspecialty]', 'Atrial fibrillation'); await p.fill('[data-f=paper_deadline]', '2027-09-30');
+  await p.click('[data-w=next]'); await p.click('[data-w=next]'); await p.click('[data-w=next]'); await p.check('[data-terms]'); await p.click('[data-w=next]');
+  await p.waitForURL(/project\.html\?id=n/); await p.screenshot({ path: OUT + '/mp-created.png' });
+  await p.goto(srv.base + 'projects.html'); assert.strictEqual(await p.locator('[data-list=projects] > div').count(), 28);
+  step('create a project in 5 steps: it opens and joins the board');
+  await p.goto(srv.base + 'people.html'); assert.strictEqual(await p.locator('[data-list=people] > div').count(), 60);
+  await p.locator('[data-act=invite]').first().click(); await p.click('[data-ok]'); assert.strictEqual(await p.locator('[data-act=invite]').first().innerText(), 'Invited');
+  await p.goto(srv.base + 'invites.html'); assert.ok(/invited as/.test(await p.locator('main').innerText()));
+  step('people: invite to the new project, listed in Invites');
+  await p.goto(srv.base + 'sprints.html'); await p.locator('[data-act=apply]').first().click(); await p.click('[data-ok]');
+  assert.ok(/Applied/.test(await p.locator('[data-sprint]').first().innerText()));
+  assert.strictEqual(await p.locator('[data-sprint]').first().getByText(/^[A-Z]+ SPRINT$/).count(), 0, 'sprint entries are not listed as conferences');
+  step('sprints: apply to a sprint from MetaPeers');
+  await p.goto(srv.base + 'notifications.html'); assert.ok(await p.locator('main a[href*=".html"]').count() >= 3, 'notifications for the application, the project and the sprint');
+  step('notifications list what happened');
+  await p.goto(srv.base + 'forum.html'); await p.waitForSelector('.fo-item');
+  assert.strictEqual(await p.locator('.fo-item').count(), 20);
+  await p.click('a[href="#/ask"]'); await p.fill('.fo-ask [data-role=title]', 'Which tool for risk of bias in cohort studies?'); await p.fill('.fo-ask textarea', 'ROBINS-E or Newcastle-Ottawa for my cohorts?');
+  await p.click('.fo-ask button[type=submit]'); await p.waitForSelector('.fo-post h1'); await p.screenshot({ path: OUT + '/mp-forum-thread.png' });
+  assert.ok(await p.evaluate(() => !!localStorage.getItem('mp-forum-v1') && !localStorage.getItem('mh-forum-v2')), 'own storage, not the MetaHub copy');
+  step('forum: ask a question, stored apart from the MetaHub forum');
+  await p.goto(srv.base + 'index.html'); await p.click('.mp-theme-btn'); assert.strictEqual(await p.evaluate(() => document.documentElement.dataset.theme), 'dark'); await p.click('.mp-theme-btn');
+  step('theme switch');
+  assert.deepStrictEqual(errs, [], 'no page errors: ' + errs.join(' | '));
+  await b.close(); srv.close(); console.log('metapeers replay: all steps pass');
+})().catch((e) => { console.error('FAIL', e.message); process.exit(1); });

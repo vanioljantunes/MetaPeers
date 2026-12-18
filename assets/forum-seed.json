@@ -1,0 +1,1154 @@
+{
+  "cats": [
+    {
+      "id": "statistics",
+      "name": "Statistics"
+    },
+    {
+      "id": "viability",
+      "name": "Viability"
+    },
+    {
+      "id": "writing",
+      "name": "Writing"
+    },
+    {
+      "id": "publishing",
+      "name": "Publishing"
+    },
+    {
+      "id": "r-code",
+      "name": "R and code"
+    },
+    {
+      "id": "other",
+      "name": "Other"
+    }
+  ],
+  "posts": [
+    {
+      "id": "p1",
+      "cat": "statistics",
+      "at": "2026-12-10T14:20:00-03:00",
+      "author": {
+        "name": "Lucas Ferreira",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "Random or fixed effects when I have only 4 studies?",
+      "body": "My pooled analysis has 4 RCTs and I² is 0%. A reviewer asked why I used random effects. Should I switch to fixed effects?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a1",
+          "at": "2026-12-10T18:05:00-03:00",
+          "author": {
+            "name": "Vanio Antunes",
+            "role": "admin"
+          },
+          "body": "Keep random effects as the default: the studies come from different settings, so you assume the true effect varies, whatever I² shows with 4 studies. Answer the reviewer with that reasoning and show the fixed-effect result as a sensitivity analysis.",
+          "refs": [
+            {
+              "type": "lesson",
+              "id": "2a3b3119-f419-bb66-00d3-4febf94a4d30",
+              "title": "1.3.1 Random effects vs fixed effects",
+              "where": "MetaRank 1",
+              "href": "https://vanioljantunes.github.io/metahub-site/app/lesson.html?id=2a3b3119-f419-bb66-00d3-4febf94a4d30"
+            },
+            {
+              "type": "lesson",
+              "id": "5d27eee4-4e8a-3ae1-9463-5fd586f3c629",
+              "title": "2.4.7 How to write a good rebuttal letter",
+              "where": "MetaRank 2",
+              "href": "https://vanioljantunes.github.io/metahub-site/app/lesson.html?id=5d27eee4-4e8a-3ae1-9463-5fd586f3c629"
+            }
+          ],
+          "links": [],
+          "shots": [],
+          "likes": [
+            "Lucas Ferreira",
+            "Mariana Costa",
+            "Bruno Lima",
+            "Ana Souza"
+          ],
+          "replies": [
+            {
+              "id": "r1",
+              "at": "2026-12-10T19:10:00-03:00",
+              "author": {
+                "name": "Lucas Ferreira",
+                "role": "student"
+              },
+              "body": "Thanks! Should the fixed-effect result go in the main text or in the supplement?",
+              "likes": []
+            },
+            {
+              "id": "r2",
+              "at": "2026-12-10T19:40:00-03:00",
+              "author": {
+                "name": "Vanio Antunes",
+                "role": "admin"
+              },
+              "body": "@Lucas Ferreira Supplement. Mention it in one sentence in the results.",
+              "likes": [
+                "Lucas Ferreira"
+              ]
+            },
+            {
+              "id": "r3",
+              "at": "2026-12-11T08:05:00-03:00",
+              "author": {
+                "name": "Pedro Almeida",
+                "role": "student"
+              },
+              "body": "@MetaHub Team Same for single-arm meta-analyses?",
+              "likes": []
+            }
+          ]
+        }
+      ],
+      "likes": [
+        "Pedro Almeida",
+        "Júlia Ribeiro"
+      ],
+      "accepted": "a1",
+      "log": [
+        {
+          "at": "2026-12-10T19:12:00-03:00",
+          "by": "Lucas Ferreira",
+          "act": "accepted",
+          "answer": "a1"
+        },
+        {
+          "at": "2026-12-10T18:05:00-03:00",
+          "by": "Vanio Antunes",
+          "act": "closed"
+        }
+      ],
+      "closed": {
+        "at": "2026-12-10T18:05:00-03:00",
+        "by": "Vanio Antunes"
+      }
+    },
+    {
+      "id": "p2",
+      "cat": "statistics",
+      "at": "2026-12-11T09:40:00-03:00",
+      "author": {
+        "name": "Mariana Costa",
+        "role": "student"
+      },
+      "anon": true,
+      "title": "Two studies report median and IQR, the rest mean and SD",
+      "body": "Can I convert the medians to means and pool everything together? One of the two looks quite skewed.",
+      "links": [
+        "https://www.math.hkbu.edu.hk/~tongt/papers/median2mean.html"
+      ],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a2",
+          "at": "2026-12-11T11:15:00-03:00",
+          "author": {
+            "name": "Vanio Antunes",
+            "role": "admin"
+          },
+          "body": "Yes, convert them and pool. For the skewed one, run a sensitivity analysis without it. The script below already has the conversion.",
+          "refs": [
+            {
+              "type": "lesson",
+              "id": "22ba539d-7fbb-91b2-062f-b8e256612cd6",
+              "title": "1.3.2 How to convert median to mean",
+              "where": "MetaRank 1",
+              "href": "https://vanioljantunes.github.io/metahub-site/app/lesson.html?id=22ba539d-7fbb-91b2-062f-b8e256612cd6"
+            },
+            {
+              "type": "file",
+              "id": "cl:742d74f1-22e4-4885-b17f-2d8ce8618f55",
+              "title": "Continuous Endpoints (Median ± IQR) Meta-Analysis Script.rmd",
+              "where": "Code Library",
+              "href": "https://vanioljantunes.github.io/metahub-site/app/code-library.html"
+            }
+          ],
+          "links": [],
+          "shots": [],
+          "likes": [
+            "Pedro Almeida",
+            "Camila Duarte"
+          ]
+        },
+        {
+          "id": "a3",
+          "at": "2026-12-11T12:02:00-03:00",
+          "author": {
+            "name": "Pedro Almeida",
+            "role": "student"
+          },
+          "body": "I had the same case last month, the sensitivity analysis was enough for the reviewers.",
+          "refs": [],
+          "links": [],
+          "shots": [],
+          "likes": [
+            "Bruno Lima"
+          ]
+        },
+        {
+          "id": "a5",
+          "at": "2026-12-12T22:40:00-03:00",
+          "author": {
+            "name": "Júlia Ribeiro",
+            "role": "student"
+          },
+          "body": "Does anyone have the full text of 10.1186/1471-2288-14-135? My university has no access and I need the conversion formulas.",
+          "links": [],
+          "shots": []
+        }
+      ],
+      "closed": {
+        "at": "2026-12-11T11:15:00-03:00",
+        "by": "Vanio Antunes"
+      },
+      "log": [
+        {
+          "at": "2026-12-11T11:15:00-03:00",
+          "by": "Vanio Antunes",
+          "act": "closed"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "cat": "viability",
+      "at": "2026-12-12T16:30:00-03:00",
+      "author": {
+        "name": "Júlia Ribeiro",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "A meta-analysis on my topic came out in 2023. Is my idea dead?",
+      "body": "It pooled 9 studies. I found 5 new RCTs published since then.",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a3t",
+          "at": "2026-12-12T18:20:00-03:00",
+          "author": {
+            "name": "Larissa",
+            "role": "admin"
+          },
+          "body": "Not dead. Five new RCTs is a good reason for an update. Check the 2023 review's search date and methods, then frame yours as an update with the new trials.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        }
+      ],
+      "closed": {
+        "at": "2026-12-12T18:20:00-03:00",
+        "by": "Larissa"
+      },
+      "log": [
+        {
+          "at": "2026-12-12T18:20:00-03:00",
+          "by": "Larissa",
+          "act": "closed"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "cat": "publishing",
+      "at": "2026-12-12T20:10:00-03:00",
+      "author": {
+        "name": "Bruno Lima",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "Reviewer 2 asks for a funnel plot with 6 studies",
+      "body": "Is a funnel plot meaningful with 6 studies? How do I answer without sounding defensive?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a4",
+          "at": "2026-12-13T08:30:00-03:00",
+          "author": {
+            "name": "Vanio Antunes",
+            "role": "admin"
+          },
+          "body": "With fewer than 10 studies a funnel plot and asymmetry tests have little power. Say so politely, cite the threshold, and offer the plot in the supplement anyway.",
+          "refs": [
+            {
+              "type": "lesson",
+              "id": "1c16a56e-4556-ab1b-3d55-226c18eab859",
+              "title": "2.2.5 How to run a funnel plot and asymmetry test (Publication bias)?",
+              "where": "MetaRank 2",
+              "href": "https://vanioljantunes.github.io/metahub-site/app/lesson.html?id=1c16a56e-4556-ab1b-3d55-226c18eab859"
+            },
+            {
+              "type": "file",
+              "id": "dr:0f9d1e3c-695c-4991-944d-8f910fe347f1",
+              "title": "Rebuttal letter.docx",
+              "where": "Drive › Letters and emails",
+              "href": "https://vanioljantunes.github.io/metahub-site/app/drive.html"
+            }
+          ],
+          "links": [],
+          "shots": [],
+          "history": [
+            {
+              "at": "2026-12-13T08:41:00-03:00",
+              "by": "Vanio Antunes",
+              "body": "With fewer than 10 studies a funnel plot has little power. Say so and offer it in the supplement."
+            }
+          ],
+          "likes": [
+            "Bruno Lima",
+            "Lucas Ferreira",
+            "Júlia Ribeiro"
+          ]
+        }
+      ],
+      "closed": {
+        "at": "2026-12-13T08:30:00-03:00",
+        "by": "Vanio Antunes"
+      },
+      "log": [
+        {
+          "at": "2026-12-13T08:30:00-03:00",
+          "by": "Vanio Antunes",
+          "act": "closed"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "cat": "writing",
+      "at": "2026-12-13T07:50:00-03:00",
+      "author": {
+        "name": "Camila Duarte",
+        "role": "student"
+      },
+      "anon": true,
+      "title": "How long should the discussion be?",
+      "body": "My draft discussion is 1,800 words and my supervisor says it is too long.",
+      "links": [],
+      "shots": [],
+      "answers": [],
+      "fromReddit": {
+        "url": "https://www.reddit.com/r/metaanalysis/comments/demo05/how_long_should_the_discussion_be",
+        "by": "Larissa"
+      }
+    },
+    {
+      "id": "p6",
+      "cat": "statistics",
+      "at": "2026-12-01T10:12:00-03:00",
+      "author": {
+        "name": "Camila Duarte",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "Which tau-squared estimator should I report?",
+      "body": "RevMan gives DerSimonian-Laird, my R script gives REML and the numbers differ. Which one goes in the paper?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a6",
+          "at": "2026-12-01T14:30:00-03:00",
+          "author": {
+            "name": "Larissa",
+            "role": "admin"
+          },
+          "body": "Report REML as the main estimator and say so in the methods. DerSimonian-Laird underestimates tau-squared when there are few studies.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        },
+        {
+          "id": "a6b",
+          "at": "2026-12-01T15:02:00-03:00",
+          "author": {
+            "name": "Pedro Almeida",
+            "role": "student"
+          },
+          "body": "My reviewer asked for exactly this, REML was accepted.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        }
+      ],
+      "likes": [
+        "Ana Souza"
+      ],
+      "accepted": null,
+      "log": [
+        {
+          "at": "2026-12-01T14:30:00-03:00",
+          "by": "Larissa",
+          "act": "closed"
+        }
+      ],
+      "closed": {
+        "at": "2026-12-01T14:30:00-03:00",
+        "by": "Larissa"
+      },
+      "rating": {
+        "stars": 5,
+        "at": "2026-12-14T09:00:00-03:00",
+        "by": "Camila Duarte"
+      }
+    },
+    {
+      "id": "p7",
+      "cat": "statistics",
+      "at": "2026-12-02T08:45:00-03:00",
+      "author": {
+        "name": "Pedro Almeida",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "Hartung-Knapp made my result non-significant",
+      "body": "With the standard random-effects CI the pooled RR is significant; with Hartung-Knapp it is not. Which do I trust?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a7",
+          "at": "2026-12-02T11:20:00-03:00",
+          "author": {
+            "name": "Rafael",
+            "role": "admin"
+          },
+          "body": "Trust Hartung-Knapp: with 7 studies the normal-based interval is too narrow. Report it as the main result and the standard one as a sensitivity analysis.",
+          "refs": [],
+          "links": [],
+          "shots": [],
+          "likes": [
+            "Camila Duarte",
+            "Bruno Lima"
+          ]
+        }
+      ],
+      "likes": [],
+      "accepted": null,
+      "log": [
+        {
+          "at": "2026-12-02T11:20:00-03:00",
+          "by": "Rafael",
+          "act": "closed"
+        }
+      ],
+      "closed": {
+        "at": "2026-12-02T11:20:00-03:00",
+        "by": "Rafael"
+      },
+      "rating": {
+        "stars": 4,
+        "at": "2026-12-14T09:00:00-03:00",
+        "by": "Pedro Almeida"
+      }
+    },
+    {
+      "id": "p8",
+      "cat": "viability",
+      "at": "2026-12-02T19:05:00-03:00",
+      "author": {
+        "name": "Ana Souza",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "Is 6 studies enough for a meta-analysis?",
+      "body": "My search found 6 RCTs on my question. My supervisor says it is too few to publish.",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a8",
+          "at": "2026-12-03T09:40:00-03:00",
+          "author": {
+            "name": "Vanio Antunes",
+            "role": "admin"
+          },
+          "body": "Yes. There is no minimum number; two studies can be pooled. Be honest about the low precision and skip funnel plots and meta-regression.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        }
+      ],
+      "likes": [],
+      "accepted": null,
+      "log": [
+        {
+          "at": "2026-12-03T09:40:00-03:00",
+          "by": "Vanio Antunes",
+          "act": "closed"
+        }
+      ],
+      "closed": {
+        "at": "2026-12-03T09:40:00-03:00",
+        "by": "Vanio Antunes"
+      }
+    },
+    {
+      "id": "p9",
+      "cat": "writing",
+      "at": "2026-12-03T13:22:00-03:00",
+      "author": {
+        "name": "Lucas Ferreira",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "Where do sensitivity analyses go in the results?",
+      "body": "Do they get their own subsection or go next to the main result?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a9",
+          "at": "2026-12-03T17:10:00-03:00",
+          "author": {
+            "name": "Gabriel Mendes",
+            "role": "admin"
+          },
+          "body": "Right after the main result, one paragraph, with the table in the supplement. Readers want to see how stable the estimate is before the subgroups.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        }
+      ],
+      "likes": [],
+      "accepted": null,
+      "log": [
+        {
+          "at": "2026-12-03T17:10:00-03:00",
+          "by": "Gabriel Mendes",
+          "act": "closed"
+        }
+      ],
+      "closed": {
+        "at": "2026-12-03T17:10:00-03:00",
+        "by": "Gabriel Mendes"
+      }
+    },
+    {
+      "id": "p10",
+      "cat": "r-code",
+      "at": "2026-12-04T10:00:00-03:00",
+      "author": {
+        "name": "Bruno Lima",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "metabin gives an error with zero events in both arms",
+      "body": "Two studies have 0 events in both groups and metabin stops. How do I keep them?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a10",
+          "at": "2026-12-04T10:50:00-03:00",
+          "author": {
+            "name": "Mariana Costa",
+            "role": "student"
+          },
+          "body": "I think you can add 0.5 to every cell, but I am not sure it is right.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        }
+      ],
+      "likes": [],
+      "accepted": null,
+      "log": []
+    },
+    {
+      "id": "p11",
+      "cat": "publishing",
+      "at": "2026-12-04T21:18:00-03:00",
+      "author": {
+        "name": "Júlia Ribeiro",
+        "role": "student"
+      },
+      "anon": true,
+      "title": "PROSPERO registration still says 'awaiting'",
+      "body": "I submitted three weeks ago. Can I start screening before it is published?",
+      "links": [],
+      "shots": [],
+      "answers": [],
+      "likes": [],
+      "accepted": null,
+      "log": []
+    },
+    {
+      "id": "p12",
+      "cat": "statistics",
+      "at": "2026-12-05T16:40:00-03:00",
+      "author": {
+        "name": "Mariana Costa",
+        "role": "student"
+      },
+      "anon": true,
+      "title": "Can I mix cluster RCTs with individual RCTs?",
+      "body": "Three of my 11 trials randomised by hospital. Do they need a correction before pooling?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a12",
+          "at": "2026-12-06T09:15:00-03:00",
+          "author": {
+            "name": "Larissa",
+            "role": "admin"
+          },
+          "body": "Yes, correct them first: divide the sample size by the design effect, using the ICC reported or a typical one from similar trials. Then pool all 11 together.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        }
+      ],
+      "likes": [],
+      "accepted": null,
+      "log": [
+        {
+          "at": "2026-12-06T09:15:00-03:00",
+          "by": "Larissa",
+          "act": "closed"
+        }
+      ],
+      "closed": {
+        "at": "2026-12-06T09:15:00-03:00",
+        "by": "Larissa"
+      },
+      "rating": {
+        "stars": 5,
+        "at": "2026-12-14T09:00:00-03:00",
+        "by": "Mariana Costa"
+      }
+    },
+    {
+      "id": "p13",
+      "cat": "other",
+      "at": "2026-12-06T11:05:00-03:00",
+      "author": {
+        "name": "Camila Duarte",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "How do I split screening between two reviewers?",
+      "body": "We are two people and 3,400 records. Does each of us read all of them?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a13t",
+          "at": "2026-12-06T15:40:00-03:00",
+          "author": {
+            "name": "Rafael",
+            "role": "admin"
+          },
+          "body": "Both of you screen every record, independently, and you resolve disagreements by talking or with a third person. Split the full texts the same way.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        }
+      ],
+      "likes": [],
+      "accepted": null,
+      "log": [
+        {
+          "at": "2026-12-06T15:40:00-03:00",
+          "by": "Rafael",
+          "act": "closed"
+        }
+      ],
+      "closed": {
+        "at": "2026-12-06T15:40:00-03:00",
+        "by": "Rafael"
+      }
+    },
+    {
+      "id": "p14",
+      "cat": "statistics",
+      "at": "2026-12-07T08:30:00-03:00",
+      "author": {
+        "name": "Lucas Ferreira",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "Leave-one-out changes the direction of the effect",
+      "body": "Removing one study flips the pooled OR from 0.82 to 1.05. What do I write?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a14",
+          "at": "2026-12-07T12:00:00-03:00",
+          "author": {
+            "name": "Ana Souza",
+            "role": "student"
+          },
+          "body": "Same thing happened to me, I said the result was not robust.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        },
+        {
+          "id": "a14b",
+          "at": "2026-12-07T18:25:00-03:00",
+          "author": {
+            "name": "Rafael",
+            "role": "admin"
+          },
+          "body": "Say the result depends on that study, describe why it differs (dose, population, risk of bias) and soften the conclusion. That is a finding, not a failure.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        }
+      ],
+      "likes": [
+        "Pedro Almeida"
+      ],
+      "accepted": null,
+      "log": [
+        {
+          "at": "2026-12-07T18:25:00-03:00",
+          "by": "Rafael",
+          "act": "closed"
+        }
+      ],
+      "closed": {
+        "at": "2026-12-07T18:25:00-03:00",
+        "by": "Rafael"
+      }
+    },
+    {
+      "id": "p15",
+      "cat": "writing",
+      "at": "2026-12-08T14:14:00-03:00",
+      "author": {
+        "name": "Pedro Almeida",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "Abstract word limit: what do I cut first?",
+      "body": "The journal allows 250 words and I have 340.",
+      "links": [],
+      "shots": [],
+      "answers": [],
+      "likes": [],
+      "accepted": null,
+      "log": []
+    },
+    {
+      "id": "p16",
+      "cat": "r-code",
+      "at": "2026-12-09T09:50:00-03:00",
+      "author": {
+        "name": "Ana Souza",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "forest() cuts off the study names",
+      "body": "The left column is too narrow and long author names are cut. Which argument fixes it?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a16",
+          "at": "2026-12-09T10:35:00-03:00",
+          "author": {
+            "name": "Gabriel Mendes",
+            "role": "admin"
+          },
+          "body": "Save it larger (png with width 2400) and set leftcols with a shorter label column. The Code Library forest script has both.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        }
+      ],
+      "likes": [],
+      "accepted": null,
+      "log": [
+        {
+          "at": "2026-12-09T10:35:00-03:00",
+          "by": "Gabriel Mendes",
+          "act": "closed"
+        }
+      ],
+      "closed": {
+        "at": "2026-12-09T10:35:00-03:00",
+        "by": "Gabriel Mendes"
+      },
+      "rating": {
+        "stars": 3,
+        "at": "2026-12-14T09:00:00-03:00",
+        "by": "Ana Souza"
+      }
+    },
+    {
+      "id": "p17",
+      "cat": "viability",
+      "at": "2026-12-10T17:00:00-03:00",
+      "author": {
+        "name": "Bruno Lima",
+        "role": "student"
+      },
+      "anon": true,
+      "title": "Overlapping meta-analysis published last month",
+      "body": "A very similar review came out. Is an update with two new trials worth it?",
+      "links": [],
+      "shots": [],
+      "answers": [],
+      "likes": [],
+      "accepted": null,
+      "log": []
+    },
+    {
+      "id": "p18",
+      "cat": "statistics",
+      "at": "2026-12-11T07:55:00-03:00",
+      "author": {
+        "name": "Larissa",
+        "role": "admin"
+      },
+      "anon": false,
+      "title": "How should a network meta-analysis handle a three-arm trial?",
+      "body": "Asked on Reddit: a user has one three-arm trial among two-arm trials and wonders if it counts twice.",
+      "links": [],
+      "shots": [],
+      "answers": [],
+      "likes": [],
+      "accepted": null,
+      "log": [],
+      "fromReddit": {
+        "url": "https://www.reddit.com/r/metaanalysis/comments/demo18/three_arm_trial_in_nma",
+        "by": "Larissa"
+      }
+    },
+    {
+      "id": "p19",
+      "cat": "publishing",
+      "at": "2026-12-12T20:30:00-03:00",
+      "author": {
+        "name": "Júlia Ribeiro",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "Reviewer asks for GRADE but the journal does not require it",
+      "body": "Do I have to add it?",
+      "links": [],
+      "shots": [],
+      "answers": [
+        {
+          "id": "a19",
+          "at": "2026-12-13T08:10:00-03:00",
+          "author": {
+            "name": "Pedro Almeida",
+            "role": "student"
+          },
+          "body": "I added it anyway, it took one afternoon.",
+          "refs": [],
+          "links": [],
+          "shots": []
+        }
+      ],
+      "likes": [],
+      "accepted": null,
+      "log": []
+    },
+    {
+      "id": "p20",
+      "cat": "r-code",
+      "at": "2026-12-13T15:45:00-03:00",
+      "author": {
+        "name": "Camila Duarte",
+        "role": "student"
+      },
+      "anon": false,
+      "title": "How do I export the metagen table to Word?",
+      "body": "I want the pooled results table in my manuscript without retyping it.",
+      "links": [],
+      "shots": [],
+      "answers": [],
+      "likes": [],
+      "accepted": null,
+      "log": []
+    }
+  ],
+  "users": {
+    "Vanio Antunes": {
+      "since": "2024-08-01",
+      "team": true,
+      "reddit": "vanio_metahub",
+      "admin": true
+    },
+    "Lucas Ferreira": {
+      "since": "2025-03-14"
+    },
+    "Mariana Costa": {
+      "since": "2025-09-02"
+    },
+    "Pedro Almeida": {
+      "since": "2024-11-20"
+    },
+    "Júlia Ribeiro": {
+      "since": "2026-06-10"
+    },
+    "Bruno Lima": {
+      "since": "2025-01-27"
+    },
+    "Camila Duarte": {
+      "since": "2026-10-05"
+    },
+    "Ana Souza": {
+      "since": "2026-02-01"
+    },
+    "Larissa": {
+      "since": "2024-09-02",
+      "team": true,
+      "reddit": "larissa_metahub"
+    },
+    "Rafael": {
+      "since": "2024-10-14",
+      "team": true,
+      "reddit": "rafael_metahub"
+    },
+    "Gabriel Mendes": {
+      "since": "2025-02-03",
+      "team": true,
+      "reddit": "gabriel_mendes_mh"
+    }
+  },
+  "reports": [
+    {
+      "id": "rp-seed1",
+      "at": "2026-12-13T08:15:00-03:00",
+      "by": "Pedro Almeida",
+      "target": {
+        "post": "p2",
+        "kind": "answer",
+        "id": "a5"
+      },
+      "author": "Júlia Ribeiro",
+      "reason": "Paper or DOI request",
+      "note": "Posted the DOI asking for the PDF.",
+      "status": "open"
+    }
+  ],
+  "warnings": [],
+  "saved": [
+    "p1",
+    "p2",
+    "p4"
+  ],
+  "redditDemo": 5,
+  "board": [
+    {
+      "id": "bd-demo-p2",
+      "post": "p2",
+      "answer": "a2",
+      "at": "2026-12-12T10:00:00-03:00",
+      "by": "Vanio Antunes",
+      "on": true,
+      "q": {
+        "who": "Gabriel Mendes",
+        "url": "https://www.reddit.com/r/metaanalysis/comments/demo01/median_and_iqr_with_mean_and_sd",
+        "at": "2026-12-12T15:20:00-03:00",
+        "by": "Gabriel Mendes"
+      },
+      "a": {
+        "who": "Larissa"
+      },
+      "pub": {
+        "title": "Two studies give median and IQR, the rest mean and SD: can I pool them?",
+        "q": "In my review most studies report mean and SD, but two report median and IQR, and one looks skewed. Can I convert and pool them all?",
+        "a": "Yes, convert the medians to means and SDs with an established method and pool them, then run a sensitivity analysis without the converted studies. If one is clearly skewed, say so and check how much it moves the result.",
+        "by": "Vanio Antunes",
+        "at": "2026-12-12T10:05:00-03:00"
+      },
+      "textOk": {
+        "at": "2026-12-12T10:06:00-03:00",
+        "by": "Vanio Antunes"
+      }
+    },
+    {
+      "id": "bd-demo-p4",
+      "post": "p4",
+      "answer": "a4",
+      "at": "2026-12-13T09:00:00-03:00",
+      "by": "Vanio Antunes",
+      "on": true,
+      "q": {
+        "who": "Rafael",
+        "url": ""
+      },
+      "a": {
+        "who": "Vanio Antunes"
+      },
+      "pub": {
+        "title": "A reviewer asks for a funnel plot with only 6 studies",
+        "q": "A reviewer wants a funnel plot for a meta-analysis of 6 studies. Is that meaningful, and how do I answer without sounding defensive?",
+        "a": "With fewer than 10 studies a funnel plot and its tests have little power, so most guidance advises against reading them. Thank the reviewer, explain this, and offer a description of small-study effects instead.",
+        "by": "Vanio Antunes",
+        "at": "2026-12-13T09:05:00-03:00"
+      },
+      "textOk": {
+        "at": "2026-12-13T09:06:00-03:00",
+        "by": "Vanio Antunes"
+      }
+    },
+    {
+      "id": "bd-demo-p6",
+      "post": "p6",
+      "answer": "a6",
+      "at": "2026-12-02T09:00:00-03:00",
+      "by": "Vanio Antunes",
+      "on": true,
+      "q": {
+        "who": "Rafael",
+        "url": "https://www.reddit.com/r/metaanalysis/comments/demo06/dl_or_reml",
+        "at": "2026-12-02T16:00:00-03:00",
+        "by": "Rafael"
+      },
+      "a": {
+        "who": "Larissa",
+        "done": {
+          "at": "2026-12-03T16:00:00-03:00",
+          "by": "Larissa"
+        }
+      },
+      "pub": {
+        "title": "DerSimonian-Laird or REML for tau-squared?",
+        "q": "RevMan reports DerSimonian-Laird, R gives REML, and the numbers differ. Which belongs in the paper?",
+        "a": "Report REML as the main estimator and state it in the methods. DerSimonian-Laird underestimates tau-squared when studies are few.",
+        "by": "Vanio Antunes",
+        "at": "2026-12-02T09:05:00-03:00"
+      },
+      "textOk": {
+        "at": "2026-12-02T09:06:00-03:00",
+        "by": "Vanio Antunes"
+      },
+      "verified": {
+        "at": "2026-12-03T18:00:00-03:00",
+        "by": "Vanio Antunes"
+      }
+    },
+    {
+      "id": "bd-demo-p7",
+      "post": "p7",
+      "answer": "a7",
+      "at": "2026-12-03T09:00:00-03:00",
+      "by": "Vanio Antunes",
+      "on": true,
+      "q": {
+        "who": "Larissa",
+        "url": "https://www.reddit.com/r/metaanalysis/comments/demo07/hartung_knapp",
+        "at": "2026-12-04T16:00:00-03:00",
+        "by": "Larissa"
+      },
+      "a": {
+        "who": "Gabriel Mendes",
+        "done": {
+          "at": "2026-12-05T16:00:00-03:00",
+          "by": "Gabriel Mendes"
+        }
+      },
+      "pub": {
+        "title": "Hartung-Knapp turned my pooled RR non-significant",
+        "q": "The standard random-effects CI is significant, the Hartung-Knapp one is not. Which do I trust with 7 studies?",
+        "a": "Hartung-Knapp: with few studies the normal-based interval is too narrow. Make it the main result and keep the standard one as a sensitivity analysis.",
+        "by": "Vanio Antunes",
+        "at": "2026-12-03T09:05:00-03:00"
+      },
+      "textOk": {
+        "at": "2026-12-03T09:06:00-03:00",
+        "by": "Vanio Antunes"
+      }
+    },
+    {
+      "id": "bd-demo-p12",
+      "post": "p12",
+      "answer": "a12",
+      "at": "2026-12-07T09:00:00-03:00",
+      "by": "Vanio Antunes",
+      "on": true,
+      "q": {
+        "who": "Vanio Antunes",
+        "url": "https://www.reddit.com/r/metaanalysis/comments/demo12/cluster_rcts",
+        "at": "2026-12-08T16:00:00-03:00",
+        "by": "Vanio Antunes"
+      },
+      "a": {
+        "who": "Rafael"
+      },
+      "pub": {
+        "title": "Pooling cluster RCTs with individual RCTs",
+        "q": "Three of eleven trials randomised by hospital. Do they need a correction before pooling?",
+        "a": "Yes: divide each cluster trial's sample size by the design effect, using its ICC or a typical one from similar trials, then pool all eleven.",
+        "by": "Vanio Antunes",
+        "at": "2026-12-07T09:05:00-03:00"
+      },
+      "textOk": {
+        "at": "2026-12-07T09:06:00-03:00",
+        "by": "Vanio Antunes"
+      }
+    },
+    {
+      "id": "bd-demo-p8",
+      "post": "p8",
+      "answer": "a8",
+      "at": "2026-12-09T09:00:00-03:00",
+      "by": "Vanio Antunes",
+      "on": true,
+      "q": {
+        "who": "Gabriel Mendes",
+        "url": ""
+      },
+      "a": {
+        "who": "Larissa"
+      },
+      "pub": {
+        "title": "Is 6 studies enough for a meta-analysis?",
+        "q": "My search found 6 RCTs. My supervisor says that is too few to publish.",
+        "a": "There is no minimum: two studies can be pooled. Be clear about the low precision and skip funnel plots and meta-regression.",
+        "by": "Vanio Antunes",
+        "at": "2026-12-09T09:05:00-03:00"
+      },
+      "textOk": {
+        "at": "2026-12-09T09:06:00-03:00",
+        "by": "Vanio Antunes"
+      }
+    },
+    {
+      "id": "bd-demo-p14",
+      "post": "p14",
+      "answer": "a14b",
+      "at": "2026-12-11T09:00:00-03:00",
+      "by": "Vanio Antunes",
+      "on": true,
+      "q": {
+        "who": "",
+        "url": ""
+      },
+      "a": {
+        "who": ""
+      },
+      "pub": {
+        "title": "Leave-one-out flips the direction of my pooled OR",
+        "q": "Removing one study changes the OR from 0.82 to 1.05. How do I report it?",
+        "a": "Say the result depends on that study, explain how it differs, and soften the conclusion.",
+        "by": "Vanio Antunes",
+        "at": "2026-12-11T09:05:00-03:00"
+      }
+    }
+  ],
+  "boardDenied": {
+    "p16": {
+      "by": "Vanio Antunes",
+      "at": "2026-12-10T09:30:00-03:00"
+    }
+  }
+}
